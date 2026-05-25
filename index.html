@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 1 - E Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f1f3f6;
+    }
+   .navbar {
+      background: #2874f0;
+      color: white;
+      padding: 15px;
+      font-size: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+   .heading {
+      text-align: center;
+      margin: 20px 0;
+      color: #212121;
+    }
+   .product-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 12px;
+    }
+   .product-card {
+      background: white;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+   .product-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+    }
+   .product-name {
+      font-size: 14px;
+      margin: 8px 0;
+      height: 35px;
+    }
+   .product-price {
+      font-size: 16px;
+      font-weight: bold;
+      color: green;
+      margin: 5px 0;
+    }
+   .view-btn {
+      background: #ff9f00;
+      color: white;
+      border: none;
+      padding: 8px;
+      width: 100%;
+      border-radius: 4px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">Sri Indu E-Store 🛒</div>
+  <h2 class="heading">Task 1: Product Listings</h2>
+  <div class="product-container" id="products"></div>
+
+<script>
+  const myProducts = [
+    { id: 1, name: "BTech CSE Textbook", price: 650, img: "https://via.placeholder.com/200/4A90E2/ffffff?text=Book" },
+    { id: 2, name: "Calculator", price: 899, img: "https://via.placeholder.com/200/50E3C2/000000?text=Calc" },
+    { id: 3, name: "College Bag", price: 1200, img: "https://via.placeholder.com/200/BD10E0/ffffff?text=Bag" },
+    { id: 4, name: "Earphones", price: 499, img: "https://via.placeholder.com/200/F5A623/000000?text=Audio" },
+    { id: 5, name: "Notebook", price: 250, img: "https://via.placeholder.com/200/7ED321/ffffff?text=Notes" },
+    { id: 6, name: "Pendrive 64GB", price: 550, img: "https://via.placeholder.com/200/D0021B/ffffff?text=USB" }
+  ];
+
+  function displayProducts() {
+    const productDiv = document.getElementById("products");
+    let htmlContent = "";
+
+    for (let i = 0; i < myProducts.length; i++) {
+      let product = myProducts[i];
+      htmlContent = htmlContent + `
+        <div class="product-card">
+          <img src="${product.img}" alt="${product.name}">
+          <div class="product-name">${product.name}</div>
+          <div class="product-price">₹${product.price}</div>
+          <button class="view-btn" onclick="viewDetails(${product.id})">View Details</button>
+        </div>
+      `;
+    }
+    productDiv.innerHTML = htmlContent;
+  }
+
+  function viewDetails(id) {
+    alert("Task 2 లో Details Page చేస్తాం. ID: " + id);
+  }
+
+  displayProducts();
+</script>
+
+</body>
+</html>
